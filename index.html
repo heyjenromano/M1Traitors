@@ -106,13 +106,13 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
    Leave apiKey as "PASTE_ME" to run in demo mode (one device, several tabs).
    ===================================================================== */
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_ME",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDPzVJa3rgVv2XUlrk7YfnWllTiELLUeF0",
+  authDomain: "m1traitors.firebaseapp.com",
+  databaseURL: "https://m1traitors-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "m1traitors",
+  storageBucket: "m1traitors.firebasestorage.app",
+  messagingSenderId: "196443065176",
+  appId: "1:196443065176:web:bcff631f11f5e842bab32d"
 };
 /* ===================================================================== */
 {
@@ -500,7 +500,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e
 /* ---------- boot ---------- */
 (async()=>{
   try{DB=FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey!=='PASTE_ME'?await fireDB(FIREBASE_CONFIG):localDB()}
-  catch(err){DB=localDB();console.error(err)}
+  catch(err){console.error(err);$('#app').innerHTML='<h2>Can\'t reach the game server</h2><p>Check your signal and refresh. If it keeps happening, tell the host.</p>';return}
   if(code)listen();else render();
 })();
 }
